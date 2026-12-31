@@ -1,1 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio Admin | Rafsun</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">PRIVATE CONTENT MANAGER</p><h1>Portfolio Admin</h1></div>
+      <a class="back" href="../">View portfolio ↗</a>
+    </header>
 
+    <section id="loginView" class="panel auth-panel">
+      <h2>Sign in</h2>
+      <p class="muted">Use the admin account created in your Supabase project.</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="welcome panel">
+        <div><p class="eyebrow">CONTENT WORKSPACE</p><h2>Manage your portfolio</h2><p class="muted">Changes are saved to Supabase. Your public site needs a separate read-only integration before these records appear there.</p></div>
+        <button id="logoutBtn" class="secondary">Sign out</button>
+      </div>
+      <nav id="tabs" class="tabs" aria-label="Content types">
+        <button class="tab active" data-table="projects">Projects</button>
+        <button class="tab" data-table="research">Research</button>
+        <button class="tab" data-table="certificates">Certificates</button>
+        <button class="tab" data-table="achievements">Achievements</button>
+      </nav>
+      <section class="workspace">
+        <div class="list-panel panel">
+          <div class="section-head"><h2 id="listTitle">Projects</h2><button id="newBtn">+ Add new</button></div>
+          <p id="listMessage" class="muted small">Loading records…</p>
+          <div id="records" class="records"></div>
+        </div>
+        <form id="editor" class="panel editor">
+          <div class="section-head"><h2 id="editorTitle">New project</h2><button type="button" id="clearBtn" class="secondary">Clear</button></div>
+          <input id="recordId" type="hidden">
+          <label>Title<input id="title" maxlength="160" required></label>
+          <label>Short description<textarea id="description" rows="5" maxlength="1200"></textarea></label>
+          <label>Category / issuer / journal<input id="category" maxlength="160"></label>
+          <label>Link (optional)<input id="url" type="url" placeholder="https://…"></label>
+          <label>Display order<input id="sortOrder" type="number" value="0"></label>
+          <label class="check"><input id="published" type="checkbox" checked> Show as published</label>
+          <div class="actions"><button type="submit">Save record</button><button type="button" id="deleteBtn" class="danger" hidden>Delete</button></div>
+          <p id="editorMessage" class="message" role="status"></p>
+        </form>
+      </section>
+    </section>
+    <footer>Rafsun's portfolio · Admin access is controlled by Supabase Auth and database policies.</footer>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
